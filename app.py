@@ -208,6 +208,38 @@ def index():
     return send_from_directory(os.path.join(BASE_DIR, "static"), "index.html")
 
 
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+PUBLIC_ASSETS = {"og-image.png", "favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png"}
+
+
+@app.get("/static/<name>")
+def static_asset(name):
+    # static_folder is disabled on purpose, so only these files are public.
+    if name not in PUBLIC_ASSETS:
+        abort(404)
+    return send_from_directory(STATIC_DIR, name, max_age=86400)
+
+
+@app.get("/favicon.ico")
+def favicon_ico():
+    return send_from_directory(STATIC_DIR, "favicon-32.png", mimetype="image/png", max_age=86400)
+
+
+@app.get("/robots.txt")
+def robots():
+    txt = "User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: " + BASE_URL + "/sitemap.xml\n"
+    return txt, 200, {"Content-Type": "text/plain; charset=utf-8"}
+
+
+@app.get("/sitemap.xml")
+def sitemap():
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           "<url><loc>" + BASE_URL + "/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>"
+           "</urlset>\n")
+    return xml, 200, {"Content-Type": "application/xml; charset=utf-8"}
+
+
 @app.get("/healthz")
 def healthz():
     return "ok"
