@@ -1,2 +1,6 @@
 flask>=3.0
 gunicorn>=22.0
+sqlalchemy
+psycopg2-binary
+reportlab
+anthropic
