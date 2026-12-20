@@ -552,6 +552,8 @@ def approve(oid):
     c.close()
     print("approved" if n else "no pending order with that id")
 
+from placement import init_app as init_placement
+init_placement(app)
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "export":
