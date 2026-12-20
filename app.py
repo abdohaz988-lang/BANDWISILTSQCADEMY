@@ -185,7 +185,7 @@ def auth_payload(u):
 @app.before_request
 def csrf_guard():
     # Browsers cannot add custom headers cross-site without a CORS preflight (we allow none).
-    if request.method in ("POST", "PUT", "DELETE", "PATCH") and request.path != "/api/chargily/webhook":
+    if request.method in ("POST", "PUT", "DELETE", "PATCH") and request.path != "/api/chargily/webhook"and not request.path.startswith("/placement/"):
         if request.headers.get("X-Requested-With") != "bandwise":
             abort(403)
 
