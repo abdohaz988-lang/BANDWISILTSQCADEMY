@@ -27,6 +27,8 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 _url = os.getenv("DATABASE_URL", "sqlite:///placement.db")
 if _url.startswith("postgres://"):
     _url = _url.replace("postgres://", "postgresql://", 1)
+if _url.startswith("postgresql://"):
+    _url = _url.replace("postgresql://", "postgresql+psycopg2://", 1)
 engine = create_engine(_url, pool_pre_ping=True)
 Session = sessionmaker(bind=engine, expire_on_commit=False)
 Base = declarative_base()
